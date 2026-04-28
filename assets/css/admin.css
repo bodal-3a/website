@@ -1,0 +1,160 @@
+/* ============================================================
+   Styles Dashboard Admin – Panel de gestion
+   ============================================================ */
+
+/* ── Sidebar Layout ──────────────────────────────────────────── */
+.admin-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: calc(100vh - var(--navbar-h));
+  background: var(--bg);
+}
+
+.admin-sidebar {
+  background: var(--gray-900);
+  color: var(--gray-300);
+  padding: var(--gap-md) 0;
+  position: sticky;
+  top: var(--navbar-h);
+  height: calc(100vh - var(--navbar-h));
+  overflow-y: auto;
+}
+
+.sidebar-section {
+  padding: 0 var(--gap-sm);
+  margin-bottom: var(--gap);
+}
+.sidebar-section-label {
+  font-size: .68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--gray-500);
+  padding: var(--gap-sm) var(--gap);
+  margin-bottom: 4px;
+}
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  padding: 10px var(--gap);
+  border-radius: var(--radius);
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--gray-400);
+  transition: background var(--transition), color var(--transition);
+}
+.sidebar-link:hover     { background: var(--gray-800); color: var(--gray-200); }
+.sidebar-link.active    { background: rgba(26,115,232,.2); color: var(--primary); }
+.sidebar-link .link-icon { font-size: 1.1rem; width: 24px; text-align: center; flex-shrink: 0; }
+.sidebar-link .link-badge {
+  margin-left: auto;
+  background: var(--primary);
+  color: #fff;
+  font-size: .65rem;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+}
+
+.admin-main {
+  padding: var(--gap-lg);
+  overflow: hidden;
+}
+
+/* ── Page Header ─────────────────────────────────────────────── */
+.admin-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--gap-lg);
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+.admin-page-title { font-size: 1.6rem; font-weight: 800; color: var(--text); }
+.admin-page-subtitle { font-size: .875rem; color: var(--text-muted); margin-top: 4px; }
+
+/* ── Charts ──────────────────────────────────────────────────── */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--gap-md);
+  margin-bottom: var(--gap-lg);
+}
+.chart-card {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  padding: var(--gap-md);
+}
+.chart-title {
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: var(--gap);
+}
+canvas { max-width: 100%; }
+
+/* ── Recent Table ────────────────────────────────────────────── */
+.recent-section {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--gap-lg);
+  overflow: hidden;
+}
+.recent-header {
+  padding: var(--gap) var(--gap-md);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.recent-title { font-size: .95rem; font-weight: 700; }
+
+/* ── CRUD Form Modal ─────────────────────────────────────────── */
+.crud-form .form-section { margin-bottom: var(--gap-md); }
+.crud-form .form-section-title {
+  font-size: .8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--gray-500);
+  margin-bottom: var(--gap-sm);
+  padding-bottom: var(--gap-xs);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── Status toggle ───────────────────────────────────────────── */
+.status-select {
+  padding: 5px 10px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-full);
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  background: var(--surface);
+  color: var(--text);
+  transition: border-color var(--transition);
+}
+.status-select:focus { border-color: var(--primary); }
+
+/* ── Responsive admin ────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .admin-layout { grid-template-columns: 220px 1fr; }
+  .charts-grid  { grid-template-columns: 1fr; }
+  .admin-main   { padding: var(--gap-md); }
+}
+
+@media (max-width: 768px) {
+  .admin-layout { grid-template-columns: 1fr; }
+  .admin-sidebar {
+    position: static;
+    height: auto;
+    display: none;
+  }
+  .admin-sidebar.open { display: block; }
+}
